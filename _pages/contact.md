@@ -29,8 +29,9 @@ Have a question or want to get in touch? Fill in the form below and I'll get bac
 </form>
 
 <script>
-  // Submit in the background so visitors stay on this page.
-  // Without JavaScript the form still works: it posts to Formspree normally.
+  /* Submit in the background so visitors stay on this page.
+     Without JavaScript the form still works: it posts to Formspree normally.
+     Use block comments only: HTML compression joins lines. */
   document.getElementById("contact-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     var form = e.target, status = document.getElementById("contact-status");

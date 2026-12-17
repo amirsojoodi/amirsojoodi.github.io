@@ -1,10 +1,11 @@
+{% comment %}Use /* */ comments only in inline scripts: HTML compression joins lines, so // comments would swallow the rest of the script.{% endcomment %}
 <!-- Giscus: comments stored as GitHub Discussions on this repo (https://giscus.app) -->
 <script>
   (function () {
     var root = document.documentElement;
     var cssBase = "{{ site.url }}{{ site.baseurl }}/assets/css/";
 
-    // Follow the site's light/dark switch (data-theme), not just the OS setting.
+    /* Follow the site's light/dark switch (data-theme), not just the OS setting. */
     function themeUrl() {
       var t = root.getAttribute("data-theme") ||
         (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -31,7 +32,7 @@
     for (var k in attrs) s.setAttribute(k, attrs[k]);
     document.currentScript.parentNode.appendChild(s);
 
-    // Re-theme the iframe when the visitor flips the sun/moon switch.
+    /* Re-theme the iframe when the visitor flips the sun/moon switch. */
     new MutationObserver(function () {
       var frame = document.querySelector("iframe.giscus-frame");
       if (frame) {
