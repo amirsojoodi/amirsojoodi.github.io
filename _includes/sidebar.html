@@ -22,4 +22,23 @@
     {% endif %}
   {% endif %}
   </div>
+  <script>
+    /* Shrink the pinned profile card once the reader scrolls down.
+       Two thresholds (hysteresis) so it doesn't flicker at the boundary. */
+    (function () {
+      var bar = document.querySelector(".sidebar");
+      if (!bar) return;
+      var links = bar.querySelectorAll(".author__urls a");
+      for (var i = 0; i < links.length; i++)
+        if (!links[i].title) links[i].title = links[i].textContent.trim();
+      var compact = false;
+      function update() {
+        var y = window.pageYOffset;
+        if (!compact && y > 160) { compact = true;  bar.classList.add("is-compact"); }
+        else if (compact && y < 80) { compact = false; bar.classList.remove("is-compact"); }
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+    })();
+  </script>
 {% endif %}

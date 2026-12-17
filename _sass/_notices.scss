@@ -16,7 +16,7 @@
   font-family: $global-font-family;
   font-size: $type-size-6 !important;
   text-indent: initial; /* override*/
-  background-color: mix(#fff, $notice-color, 90%);
+  background-color: unquote("color-mix(in srgb, #{$notice-color} 12%, var(--surface))");
   border-radius: $border-radius;
   box-shadow: 0 1px 1px rgba($notice-color, 0.25);
 
@@ -52,7 +52,7 @@
   }
 
   code {
-    background-color: mix(#fff, $notice-color, 95%)
+    background-color: unquote("color-mix(in srgb, #{$notice-color} 8%, var(--surface))")
   }
 
   ul {
@@ -65,13 +65,13 @@
 /* Default notice */
 
 .notice {
-  @include notice($light-gray);
+  @include notice(#7d8f8a);
 }
 
 /* Primary notice */
 
 .notice--primary {
-  @include notice($primary-color);
+  @include notice(#17867c);
 }
 
 /* Info notice */

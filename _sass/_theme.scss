@@ -1,0 +1,129 @@
+/* ==========================================================================
+   THEME — light / dark colour tokens
+   Palette shared with the Kingston Book Club site (turquoise, deep green,
+   ivory and gold). A small script in head.html sets data-theme on <html>
+   from the saved choice or the system setting; without JavaScript the
+   prefers-color-scheme fallback below applies.
+   ========================================================================== */
+
+@mixin theme-light {
+  color-scheme: light;
+
+  --bg:          #faf7ef;
+  --surface:     #ffffff;
+  --surface-2:   #f2eee2;
+  --code-bg:     #f5f1e6;
+  --text:        #1f2b29;
+  --muted:       #5a6764;
+  --heading:     #0f4a40;
+  --link:        #0f7a6c;
+  --link-hover:  #0a4f46;
+  --accent:      #17867c;
+  --on-accent:   #fbf8f1;
+  --line:        #e2dccb;
+  --line-strong: #cfc7b1;
+  --gold-text:   #8f6c27;
+  --success-text:#2e7d4f;
+  --shadow:      0 1px 2px rgba(6, 40, 34, .06), 0 8px 24px -8px rgba(6, 40, 34, .18);
+
+  /* syntax highlighting (One Light, tuned to the ivory background) */
+  --syn-comment:  #8a8f86;
+  --syn-fg:       #2f3a37;
+  --syn-red:      #c8453b;
+  --syn-green:    #3d8b3a;
+  --syn-yellow:   #a5720a;
+  --syn-blue:     #2f6fd6;
+  --syn-magenta:  #9a2fa0;
+  --syn-cyan:     #0f7a8a;
+  --syn-orange:   #a5600f;
+}
+
+@mixin theme-dark {
+  color-scheme: dark;
+
+  --bg:          #071a17;
+  --surface:     #0c2723;
+  --surface-2:   #11322d;
+  --code-bg:     #0a211d;
+  --text:        #e6efeb;
+  --muted:       #a5bdb6;
+  --heading:     #f4ead2;
+  --link:        #8fdccf;
+  --link-hover:  #c6f0e8;
+  --accent:      #4cc4b4;
+  --on-accent:   #062420;
+  --line:        #1f4640;
+  --line-strong: #2c5a53;
+  --gold-text:   #e0bf72;
+  --success-text:#8fd19e;
+  --shadow:      0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -10px rgba(0, 0, 0, .6);
+
+  /* syntax highlighting (One Dark, tuned to the green-black background) */
+  --syn-comment:  #6f8a83;
+  --syn-fg:       #d3ddd9;
+  --syn-red:      #e88a8f;
+  --syn-green:    #a3d17f;
+  --syn-yellow:   #e9c77e;
+  --syn-blue:     #7ab8f2;
+  --syn-magenta:  #d29be3;
+  --syn-cyan:     #6fd0d8;
+  --syn-orange:   #e0a46e;
+}
+
+:root { @include theme-light; }
+:root[data-theme="dark"] { @include theme-dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { @include theme-dark; }
+}
+
+/* Theme switch (sun / moon) in the masthead */
+.theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .25s, color .25s;
+
+    &:hover { color: var(--heading); }
+
+    &[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+html:not([data-theme]) .theme-switch { display: none; }   /* no JavaScript */
+
+.masthead__menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  #site-nav { flex: 1; min-width: 0; }
+}

@@ -12,6 +12,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="4ekvLikphUFpdzLeO4HEim8ERbS895kC5_etZ3c_A8E" />
 
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Theme: saved choice, else the system setting. Runs before paint. */
+  (function () {
+    var t;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>

@@ -31,7 +31,7 @@
   margin: 1.414em 0 0;
   padding-bottom: 0.5em;
   font-size: $type-size-5;
-  color: mix(#fff, $gray, 25%);
+  color: var(--muted);
   border-bottom: 1px solid $border-color;
 
   + .list__item .archive__item-title {
@@ -251,16 +251,16 @@
 .list__item .page__meta,
 .grid__item .page__meta {
   .fa-clock-o {
-    color: #ca813c;
+    color: var(--gold-text);
   }
   .read-time {
-    color: #d19a66;
+    color: var(--gold-text);
   }
 }
 
 .page__date {
-  color: #98c379;
+  color: var(--muted);
   .fa-calendar {
-    color: #98c379;
+    color: var(--muted);
   }
 }

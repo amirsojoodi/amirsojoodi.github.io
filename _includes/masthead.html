@@ -18,6 +18,33 @@
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="light" aria-label="Light theme" title="Light theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+        <button type="button" data-set-theme="dark" aria-label="Dark theme" title="Dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+      <script>
+        (function () {
+          var root = document.documentElement;
+          var buttons = document.querySelectorAll("[data-set-theme]");
+          function sync() {
+            for (var i = 0; i < buttons.length; i++)
+              buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-set-theme") === root.getAttribute("data-theme")));
+          }
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].addEventListener("click", function () {
+              var t = this.getAttribute("data-set-theme");
+              root.setAttribute("data-theme", t);
+              try { localStorage.setItem("theme", t); } catch (e) {}
+              sync();
+            });
+          }
+          sync();
+        })();
+      </script>
     </div>
   </div>
 </div>

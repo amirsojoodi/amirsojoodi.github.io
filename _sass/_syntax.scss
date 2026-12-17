@@ -23,7 +23,7 @@ div.highlighter-rouge, figure.highlight {
     font-size: $type-size-9;
     line-height: 1;
     text-transform: none;
-    color: #575757;
+    color: var(--muted);
   }
 
   .highlight {
@@ -92,7 +92,7 @@ div.highlighter-rouge, figure.highlight {
 .highlight .no { color: $syntax-base05; } /* Name.Constant */
 .highlight .nd { color: $syntax-base08; } /* Name.Decorator */
 .highlight .ni { color: $syntax-base05; } /* Name.Entity */
-.highlight .ne { color: #e06c75; } /* Name.Exception */
+.highlight .ne { color: $syntax-base05; } /* Name.Exception */
 .highlight .nf { color: $syntax-base08; } /* Name.Function */
 .highlight .nl { color: $syntax-base04; } /* Name.Label */
 .highlight .nn { color: $syntax-base04; } /* Name.Namespace */
@@ -105,7 +105,7 @@ div.highlighter-rouge, figure.highlight {
 .highlight .mf { color: $syntax-base0b; } /* Literal.Number.Float */
 .highlight .mh { color: $syntax-base0b; } /* Literal.Number.Hex */
 .highlight .mi { color: $syntax-base0b; } /* Literal.Number.Integer */
-.highlight .mo { color: #d19a66; } /* Literal.Number.Oct */
+.highlight .mo { color: $syntax-base0b; } /* Literal.Number.Oct */
 .highlight .sb { color: $syntax-base06; } /* Literal.String.Backtick */
 .highlight .sc { color: $syntax-base06; } /* Literal.String.Char */
 .highlight .sd { color: $syntax-base03; } /* Literal.String.Doc */

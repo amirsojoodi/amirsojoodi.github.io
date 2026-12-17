@@ -167,9 +167,9 @@
   list-style-type: none;
   border: 1px solid $border-color;
   border-radius: $border-radius;
-  background: #fff;
+  background: var(--surface);
   z-index: -1;
-  box-shadow: 0 0 10px rgba(#000, 0.25);
+  box-shadow: var(--shadow);
   cursor: default;
 
   @include breakpoint($large) {
@@ -208,7 +208,7 @@
     width: 0;
     border-style: solid;
     border-width: 0 10px 10px;
-    border-color: #fff transparent;
+    border-color: var(--surface) transparent;
     z-index: 1;
 
     @include breakpoint($large) {
@@ -234,4 +234,63 @@
       text-decoration: underline;
     }
   }
+}
+
+
+/*
+   Compact profile — once the reader scrolls down, the pinned sidebar
+   shrinks to a small avatar, the name, and a row of icon-only links.
+   The class is toggled by a script in sidebar.html.
+   ========================================================================== */
+
+@include breakpoint($large) {
+  .sidebar {
+    .author__avatar img {
+      max-width: 175px;
+      transition: max-width .35s ease, padding .35s ease;
+    }
+
+    .author__bio,
+    .author__urls li {
+      transition: opacity .25s ease;
+    }
+
+    &.is-compact {
+      .author__avatar img {
+        max-width: 64px;
+        padding: 3px;
+      }
+
+      .author__name { margin-bottom: 4px; }
+
+      .author__bio,
+      .author__urls .author__location {
+        display: none;
+      }
+
+      .author__urls li {
+        display: inline-block;
+        animation: sidebar-fade-in .3s ease both;
+      }
+
+      .author__urls a {
+        margin: 0 2px 0 0;
+        padding: 4px;
+        font-size: 0;                    /* hide the label text, keep it for screen readers */
+        border-radius: 6px;
+
+        &:hover {
+          background: var(--surface-2);
+          text-decoration: none;
+        }
+
+        i { font-size: 1rem; }
+      }
+    }
+  }
+}
+
+@keyframes sidebar-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
