@@ -21,11 +21,21 @@ Open **http://localhost:4000** (exactly that; `127.0.0.1` or opening `_site/*.ht
 
 ## Where things live
 
-| What | Where |
-|---|---|
-| Posts | `_posts/` (files for posts under `files/Posts/`) |
-| Publications, talks, teaching, CV | `_pages/` |
-| Navigation bar | `_data/navigation.yml` |
-| Site settings, author profile | `_config.yml` |
-| Light / dark colours | `_sass/_theme.scss` |
-| Weeks page | Not stored here. The workflow builds the [`life-in-weeks`](https://github.com/amirsojoodi/life-in-weeks) Hugo project into `weeks/` at deploy time. After editing its data, push it and re-run the "Deploy site" workflow. For local preview, run `build.sh` in that repo (output is git-ignored). |
+| What                              | Where                                                                                                                                                     |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Posts                             | `_posts/` (files for posts under `files/Posts/`)                                                                                                          |
+| Publications, talks, teaching, CV | `_pages/`                                                                                                                                                 |
+| Navigation bar                    | `_data/navigation.yml`                                                                                                                                    |
+| Site settings, author profile     | `_config.yml`                                                                                                                                             |
+| Light / dark colours              | `_sass/_theme.scss`                                                                                                                                       |
+| Weeks page                        | Built at deploy time from the [`life-in-weeks`](https://github.com/amirsojoodi/life-in-weeks) repo, not stored here (`weeks/` is git-ignored). See below. |
+
+## Updating the weeks page
+
+Pushing to `life-in-weeks` does **not** redeploy this site. After a change there, run the "Deploy site" workflow (Actions tab -> Run workflow) or:
+
+```bash
+gh workflow run pages.yml -R amirsojoodi/amirsojoodi.github.io
+```
+
+Any push to this repo also redeploys and picks up the latest `life-in-weeks`.
