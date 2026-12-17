@@ -15,7 +15,7 @@ main {
   --color-fg-muted:   #a5bdb6;
   --color-fg-subtle:  #a5bdb6;
 
-  --color-accent-fg:       #8fdccf;
+  --color-accent-fg:       #5fd8c6;
   --color-accent-emphasis: #4cc4b4;
 
   --color-btn-text:         #cdd9d4;
@@ -27,6 +27,6 @@ main {
   --color-btn-primary-text:         #062420;
   --color-btn-primary-bg:           #4cc4b4;
   --color-btn-primary-border:       #4cc4b4;
-  --color-btn-primary-hover-bg:     #8fdccf;
-  --color-btn-primary-hover-border: #8fdccf;
+  --color-btn-primary-hover-bg:     #5fd8c6;
+  --color-btn-primary-hover-border: #5fd8c6;
 }
