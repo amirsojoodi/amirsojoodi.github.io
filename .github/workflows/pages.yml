@@ -1,0 +1,65 @@
+# Builds the Jekyll site plus the "weeks" page (Hugo, from the life-in-weeks repo)
+# and deploys everything to GitHub Pages.
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: # also lets you redeploy after changing life-in-weeks
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site (with _posts submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Checkout life-in-weeks
+        uses: actions/checkout@v4
+        with:
+          repository: amirsojoodi/life-in-weeks
+          path: life-in-weeks
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.143.1" # same as life-in-weeks/netlify.toml
+          extended: true
+
+      # Output goes to ./weeks, which Jekyll copies verbatim into _site/weeks.
+      - name: Build weeks page
+        run: hugo --source life-in-weeks --destination "$GITHUB_WORKSPACE/weeks" --minify
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
