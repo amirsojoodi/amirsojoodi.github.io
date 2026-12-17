@@ -12,7 +12,7 @@
 {% when "staticman" %}
   {% include /comments-providers/staticman.html %}
 {% when "custom" %}
-  {% include /comments-providers/custom.html %}
+  {% comment %}Giscus is included inside the comments section (comments.html), not here.{% endcomment %}
 {% endcase %}
 
 {% endif %}

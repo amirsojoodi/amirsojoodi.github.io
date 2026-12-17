@@ -1,0 +1,32 @@
+/* Giscus theme (dark): matches the site palette in _sass/_theme.scss.
+   Loaded inside the giscus iframe via data-theme in _includes/comments-providers/custom.html */
+@import url("https://giscus.app/themes/dark.css");
+
+main {
+  --color-canvas-default: #0c2723;
+  --color-canvas-overlay: #0c2723;
+  --color-canvas-inset:   #071a17;
+  --color-canvas-subtle:  #11322d;
+
+  --color-border-default: #1f4640;
+  --color-border-muted:   #1f4640;
+
+  --color-fg-default: #cdd9d4;
+  --color-fg-muted:   #a5bdb6;
+  --color-fg-subtle:  #a5bdb6;
+
+  --color-accent-fg:       #8fdccf;
+  --color-accent-emphasis: #4cc4b4;
+
+  --color-btn-text:         #cdd9d4;
+  --color-btn-bg:           #11322d;
+  --color-btn-border:       #1f4640;
+  --color-btn-hover-bg:     #071a17;
+  --color-btn-hover-border: #4cc4b4;
+
+  --color-btn-primary-text:         #062420;
+  --color-btn-primary-bg:           #4cc4b4;
+  --color-btn-primary-border:       #4cc4b4;
+  --color-btn-primary-hover-bg:     #8fdccf;
+  --color-btn-primary-hover-border: #8fdccf;
+}
